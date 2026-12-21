@@ -7,9 +7,28 @@ import { Component } from '@angular/core';
   templateUrl: './home.html',
 })
 export class Home {
-  name = "Leo";
+  frutas = ['Maçã', 'Banana', 'Uva', "Pera"];
+  contador = 0;
+  name_empresa = "Conta Comigo";
+  name_pessoa = "Leonardo";
+  descricao = "Você quer ter um controle financeiro personalizado para voce? Está no lugar certo!";
 
-  //atualizaBoleano(valor: boolean){
-   // this.meuBooleano = valor
-  //}
+  incrementar(){
+    this.contador++;
+  }
+
+  diminuir(){
+    if(this.contador > 0)
+      this.contador--;
+  }
+
+  adicionarFruta(){
+    this.frutas.push('Laranja');
+  }
+
+  removerFruta(){
+    if(this.frutas.length > 0){
+      this.frutas.pop()
+    }
+  }
 }

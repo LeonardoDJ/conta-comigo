@@ -2,3 +2,11 @@
 
 <p>bem-vindo ao {{ name_empresa }}</p>
 <p>{{ descricao}}</p>
+
+<h2>Saldo Atual</h2>
+<p [class.positivo]="saldo > 0" [class.negativo]="saldo < 0" (click)="saldoAtual()">
+  Saldo atual: {{ saldo }}
+</p>
+  
+<p>Receitas: R{{ receitas }}</p>
+<p>Despesa: R{{ despesas }}</p>

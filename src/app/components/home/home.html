@@ -4,9 +4,28 @@
 <p>{{ descricao}}</p>
 
 <h2>Saldo Atual</h2>
-<p [class.positivo]="saldo > 0" [class.negativo]="saldo < 0" (click)="saldoAtual()">
+<p [class.positivo]="saldo > 0" [class.negativo]="saldo < 0">
   Saldo atual: {{ saldo }}
 </p>
   
-<p>Receitas: R{{ receitas }}</p>
-<p>Despesa: R{{ despesas }}</p>
+<p>Receitas: R{{ receita }}</p>
+<p>Despesa: R{{ despesa }}</p>
+
+
+<h2>Novo Lancamento</h2>
+<form (submit)="$event.preventDefault(); adicionarLancamento(tipo.value, descricao.value, valor.value)">
+
+  <label for="valor">Valor:</label>
+  <input #valor type="number">
+
+  <label for="descricao">Descrição:</label>
+  <input #descricao type="text">
+
+  <label for="tipo">Tipo</label>
+  <select #tipo id="tipo">
+    <option value="receita">Receita</option>
+    <option value="despesa">Despesa</option>
+  </select>
+
+  <button type="submit"> Salvar </button>
+</form>

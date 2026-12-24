@@ -1,31 +1,144 @@
-<h1>Seja Bem-vindo {{ name_pessoa}}</h1>
+﻿<main class="dashboard">
+  <header class="topo">
+    <div class="marca"><span class="marca-icone">C</span><span>Conta Comigo</span></div>
+    <span class="mes-atual">Seu espaço financeiro</span>
+  </header>
 
-<p>bem-vindo ao {{ name_empresa }}</p>
-<p>{{ descricao}}</p>
+  <section class="boas-vindas">
+    <p class="sobretitulo">VISÃO GERAL</p>
+    <h1>Seu dinheiro, <span>mais organizado.</span></h1>
+    <p>Acompanhe suas receitas e despesas em um só lugar.</p>
+  </section>
 
-<h2>Saldo Atual</h2>
-<p [class.positivo]="saldo > 0" [class.negativo]="saldo < 0">
-  Saldo atual: {{ saldo }}
-</p>
-  
-<p>Receitas: R{{ receita }}</p>
-<p>Despesa: R{{ despesa }}</p>
+  <section class="resumo" aria-label="Resumo financeiro">
+    <article class="cartao saldo-cartao">
+      <span class="rotulo">Saldo disponível</span>
+      <strong [class.negativo]="saldo < 0">{{ formatarMoeda(saldo) }}</strong>
+      <span class="detalhe">Receitas menos despesas</span>
+      <span class="decoracao" aria-hidden="true">R$</span>
+    </article>
+    <article class="cartao">
+      <span class="rotulo"><span class="indicador entrada"></span>Receitas</span>
+      <strong>{{ formatarMoeda(receita) }}</strong>
+      <span class="detalhe">Entradas registradas</span>
+    </article>
+    <article class="cartao">
+      <span class="rotulo"><span class="indicador saida"></span>Despesas</span>
+      <strong>{{ formatarMoeda(despesa) }}</strong>
+      <span class="detalhe">Saídas registradas</span>
+    </article>
+  </section>
 
+  <section class="conteudo">
+    <article class="painel formulario-painel">
+      <div class="titulo-painel">
+        <div>
+          <p class="sobretitulo">NOVO REGISTRO</p>
+          <h2>Adicionar lançamento</h2>
+        </div>
+        <span class="mais">＋</span>
+      </div>
+      <form
+        #formulario
+        (submit)="
+          $event.preventDefault();
+          adicionarLancamento(tipo.value, descricao.value, valor.value, data.value) &&
+            formulario.reset()
+        "
+      >
+        <label for="descricao">Descrição</label>
+        <input
+          #descricao
+          id="descricao"
+          name="descricao"
+          type="text"
+          placeholder="Ex.: mercado, salário..."
+          maxlength="80"
+          required
+        />
+        <div class="campos-linha">
+          <div>
+            <label for="valor">Valor</label>
+            <div class="campo-valor">
+              <span>R$</span
+              ><input
+                #valor
+                id="valor"
+                name="valor"
+                type="number"
+                min="0.01"
+                step="0.01"
+                placeholder="0,00"
+                required
+              />
+            </div>
+          </div>
+          <div>
+            <label for="data">Data</label
+            ><input #data id="data" name="data" type="date" [value]="hoje" required />
+          </div>
+        </div>
+        <label for="tipo">Tipo de lançamento</label>
+        <select #tipo id="tipo" name="tipo">
+          <option value="despesa">Despesa</option>
+          <option value="receita">Receita</option>
+        </select>
+        <button class="botao-salvar" type="submit">Salvar lançamento <span>→</span></button>
+        <p class="mensagem" aria-live="polite">{{ mensagem }}</p>
+      </form>
+    </article>
 
-<h2>Novo Lancamento</h2>
-<form (submit)="$event.preventDefault(); adicionarLancamento(tipo.value, descricao.value, valor.value)">
-
-  <label for="valor">Valor:</label>
-  <input #valor type="number">
-
-  <label for="descricao">Descrição:</label>
-  <input #descricao type="text">
-
-  <label for="tipo">Tipo</label>
-  <select #tipo id="tipo">
-    <option value="receita">Receita</option>
-    <option value="despesa">Despesa</option>
-  </select>
-
-  <button type="submit"> Salvar </button>
-</form>
+    <article class="painel historico-painel">
+      <div class="titulo-painel historico-topo">
+        <div>
+          <p class="sobretitulo">MOVIMENTAÇÕES</p>
+          <h2>Últimos lançamentos</h2>
+        </div>
+        <select
+          class="filtro"
+          aria-label="Filtrar lançamentos"
+          (change)="filtro = $any($event.target).value"
+        >
+          <option value="todos">Todos</option>
+          <option value="receita">Receitas</option>
+          <option value="despesa">Despesas</option>
+        </select>
+      </div>
+      @if (lancamentosFiltrados.length) {
+        <div class="lista">
+          @for (item of lancamentosFiltrados; track item.id) {
+            <div class="linha-lancamento">
+              <span class="icone-lancamento" [class.icone-receita]="item.tipo === 'receita'">{{
+                item.tipo === 'receita' ? '↙' : '↗'
+              }}</span>
+              <div class="info-lancamento">
+                <strong>{{ item.descricao }}</strong><span
+                  >{{ item.data | date: 'dd/MM/yyyy' }} ·
+                  {{ item.tipo === 'receita' ? 'Receita' : 'Despesa' }}</span
+                >
+              </div>
+              <strong class="valor-lancamento" [class.valor-receita]="item.tipo === 'receita'"
+                >{{ item.tipo === 'receita' ? '+' : '−' }} {{ formatarMoeda(item.valor) }}</strong
+              >
+              <button
+                class="remover"
+                type="button"
+                (click)="removerLancamento(item.id)"
+                [attr.aria-label]="'Remover ' + item.descricao"
+                title="Remover lançamento"
+              >
+                ×
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="vazio">
+          <span class="vazio-icone">▤</span><strong>Nenhum lançamento por aqui</strong>
+          <p>Adicione sua primeira receita ou despesa para começar.</p>
+        </div>
+      }
+    </article>
+  </section>
+  <footer>Seus dados ficam salvos neste navegador.</footer>
+</main>

@@ -1,13 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+﻿import { Component } from '@angular/core';
 import { Home } from './components/home/home';
 
 @Component({
-  imports: [RouterOutlet, Home],
+  imports: [Home],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('conta-comigo');
-}
+export class App {}

@@ -2,6 +2,8 @@
 
 Aplicação web de controle financeiro pessoal. Esta versão permite registrar receitas e despesas, consultar o saldo calculado, filtrar o histórico por tipo e remover lançamentos.
 
+**Acesse a versão publicada:** [conta-comigo-alpha.vercel.app](https://conta-comigo-alpha.vercel.app)
+
 > **Estado atual:** protótipo front-end. Os dados são guardados no `localStorage` do navegador atual. Não há login, sincronização entre dispositivos, banco de dados na nuvem nem isolamento de dados por usuário. Limpar os dados do navegador pode apagar os lançamentos.
 
 ## Tecnologias
